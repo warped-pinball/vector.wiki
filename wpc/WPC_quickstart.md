@@ -1,23 +1,30 @@
 # System WPC WiFi Module Quick Start Guide
 
 ## Overview
-This quick start guide helps you install the Warped Pinball WiFi module. 
+This quick start guide helps you install the Warped Pinball WiFi module. If this is your first time installing Vector, we reccomend watching our [playlist of installation videos on youtube](https://youtube.com/playlist?list=PLviUqcd3jBxrLbbLz9X2bv3VnlM3TLe6F&si=zwGBoLwztZszCIlE)
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/videoseries?si=vizagO_O30k8P7SO&amp;list=PLviUqcd3jBxrLbbLz9X2bv3VnlM3TLe6F" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-
-## Indicators and Controls
-<img src="./img/wpc_board_locations_guide.png" alt="Basic interface buttons and LEDs" width="400" />
-
-### WiFi Status LED
-- **Fast blink**: Access Point (AP) mode  
-- **Slow blink**: Joining WiFi  
-- **Solid on**: WiFi joined and active
-
-### WiFi Configure Button
-- Hold during power-up and release when the LED flashes to enter setup mode.
-
-### Status LED
-- **Fast blink**: Installation fault
+<table>
+    <tr>
+        <td style="vertical-align: top; padding-right: 16px;">
+            <img src="./img/wpc_board_locations_guide.png" alt="Basic interface buttons and LEDs" width="400" />
+        </td>
+        <td style="vertical-align: top;">
+            <h3>WiFi Status LED</h3>
+            <ul>
+                <li><strong>Fast blink</strong>: Access Point (AP) mode</li>
+                <li><strong>Slow blink</strong>: Joining WiFi</li>
+                <li><strong>Solid on</strong>: WiFi joined and active</li>
+            </ul>
+            <h3>WiFi Configure Button</h3>
+            <p>Hold during power-up and release when the LED flashes to enter setup mode.</p>
+            <h3>Status LED</h3>
+            <ul>
+                <li><strong>Fast blink</strong>: Installation fault</li>
+                <li><strong>Solid on</strong>: Normal operation</li>
+            </ul>
+        </td>
+    </tr>
+</table>
 
 ## Disclaimer
 Removing classic game chips carries risk. Damage is possible and not the responsibility of Warped Pinball. If you are unfamiliar with reseating chips, ask someone experienced to assist.
