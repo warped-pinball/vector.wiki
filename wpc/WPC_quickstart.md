@@ -6,7 +6,7 @@ This quick start guide helps you install the Warped Pinball WiFi module. If this
 <table>
     <tr>
         <td style="vertical-align: top; padding-right: 16px;">
-            <img src="./img/wpc_board_locations_guide.png" alt="Basic interface buttons and LEDs" width="400" />
+            <img src="https://github.com/user-attachments/assets/899e2cbc-99d7-4736-9838-44b0370bf979" alt="Basic interface buttons and LEDs" width="400" />
         </td>
         <td style="vertical-align: top;">
             <h3>WiFi Status LED</h3>
@@ -51,8 +51,6 @@ Removing classic game chips carries risk. Damage is possible and not the respons
 | <img src="./img/wpc_install_2.png" alt="Williams/Bally WPC-95 install photo" width="220" /> | Williams/Bally WPC-95 | <ul><li>Corvette</li><li>Dirty Harry</li><li>Indianapolis 500</li><li>JackBot</li><li>Johnny Mnemonic</li><li>No Fear: Dangerous Sports</li><li>Red and Ted's Road Show</li><li>The Flintstones</li><li>The Shadow</li><li>Theatre of Magic</li><li>WHO Dunnit</li><li>World Cup Soccer</li></ul> |
 | <img src="./img/wpc_install_3.png" alt="Midway/Williams WPC-95 install photo" width="220" /> | Midway/Williams WPC-95 | <ul><li>Attack from Mars</li><li>Cactus Canyon</li><li>Cirqus Voltaire</li><li>Congo</li><li>Junk Yard</li><li>Medieval Madness</li><li>Monster Bash</li><li>NBA Fastbreak</li><li>No Good Gofers</li><li>Safe Cracker</li><li>Scared Stiff</li><li>Tales of the Arabian Nights</li><li>The Champion Pub</li></ul> |
 
-
-![test_img](img/wpc_board_locations_guide.png)
 
 ## Patent Status
 This Warped Pinball product is patent pending.
