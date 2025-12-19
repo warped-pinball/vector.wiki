@@ -17,7 +17,7 @@ This quick start guide helps you install the Warped Pinball WiFi module. If this
             </ul>
             <h4>WiFi Configure Button</h3>
             <p>Hold during power-up and release when the LED flashes to enter setup mode.</p>
-            <h>Status LED</h3>
+            <h4>Status LED</h3>
             <ul>
                 <li><strong>Fast blink</strong>: Installation fault</li>
                 <li><strong>Solid on</strong>: Normal operation</li>
@@ -47,9 +47,9 @@ Removing classic game chips carries risk. Damage is possible and not the respons
 
 | Install Photo | WPC version | Titles |
 |---------------|-------------|--------|
-| <img src="./img/wpc_install_1.png" alt="Williams/Bally WPC install photo" width="220" /> | Williams/Bally WPC | <ul><li>Black Rose</li><li>Bram Stoker's Dracula</li><li>Creature from the Black Lagoon</li><li>Demolition Man</li><li>Doctor Who</li><li>Fish Tales</li><li>Funhouse</li><li>Gilligan's Island</li><li>Harley-Davidson</li><li>Hurricane</li><li>Indiana Jones</li><li>Judge Dredd</li><li>Machine: Bride of Pinbot</li><li>Party Zone</li><li>Popeye Saves the Earth</li><li>Star Trek: TNG</li><li>Terminator 2</li><li>The Addams Family I/II</li><li>The Getaway: High Speed II</li><li>Twilight Zone</li><li>White Water</li></ul> |
-| <img src="./img/wpc_install_2.png" alt="Williams/Bally WPC-95 install photo" width="220" /> | Williams/Bally WPC-95 | <ul><li>Corvette</li><li>Dirty Harry</li><li>Indianapolis 500</li><li>JackBot</li><li>Johnny Mnemonic</li><li>No Fear: Dangerous Sports</li><li>Red and Ted's Road Show</li><li>The Flintstones</li><li>The Shadow</li><li>Theatre of Magic</li><li>WHO Dunnit</li><li>World Cup Soccer</li></ul> |
-| <img src="./img/wpc_install_3.png" alt="Midway/Williams WPC-95 install photo" width="220" /> | Midway/Williams WPC-95 | <ul><li>Attack from Mars</li><li>Cactus Canyon</li><li>Cirqus Voltaire</li><li>Congo</li><li>Junk Yard</li><li>Medieval Madness</li><li>Monster Bash</li><li>NBA Fastbreak</li><li>No Good Gofers</li><li>Safe Cracker</li><li>Scared Stiff</li><li>Tales of the Arabian Nights</li><li>The Champion Pub</li></ul> |
+| <img src="https://github.com/user-attachments/assets/26d4b1bf-9be6-4b3b-9cf9-5b71ff76a5d7" alt="Williams/Bally WPC install photo" width="220" /> | Williams/Bally WPC | <ul><li>Black Rose</li><li>Bram Stoker's Dracula</li><li>Creature from the Black Lagoon</li><li>Demolition Man</li><li>Doctor Who</li><li>Fish Tales</li><li>Funhouse</li><li>Gilligan's Island</li><li>Harley-Davidson</li><li>Hurricane</li><li>Indiana Jones</li><li>Judge Dredd</li><li>Machine: Bride of Pinbot</li><li>Party Zone</li><li>Popeye Saves the Earth</li><li>Star Trek: TNG</li><li>Terminator 2</li><li>The Addams Family I/II</li><li>The Getaway: High Speed II</li><li>Twilight Zone</li><li>White Water</li></ul> |
+| <img src="https://github.com/user-attachments/assets/2888dac3-a575-4b9d-b037-1703e4dea2a0" alt="Williams/Bally WPC-95 install photo" width="220" /> | Williams/Bally WPC-95 | <ul><li>Corvette</li><li>Dirty Harry</li><li>Indianapolis 500</li><li>JackBot</li><li>Johnny Mnemonic</li><li>No Fear: Dangerous Sports</li><li>Red and Ted's Road Show</li><li>The Flintstones</li><li>The Shadow</li><li>Theatre of Magic</li><li>WHO Dunnit</li><li>World Cup Soccer</li></ul> |
+| <img src="https://github.com/user-attachments/assets/9b90fb67-893e-4b25-b5bf-bad0944858ac" alt="Midway/Williams WPC-95 install photo" width="220" /> | Midway/Williams WPC-95 | <ul><li>Attack from Mars</li><li>Cactus Canyon</li><li>Cirqus Voltaire</li><li>Congo</li><li>Junk Yard</li><li>Medieval Madness</li><li>Monster Bash</li><li>NBA Fastbreak</li><li>No Good Gofers</li><li>Safe Cracker</li><li>Scared Stiff</li><li>Tales of the Arabian Nights</li><li>The Champion Pub</li></ul> |
 
 
 ## Patent Status
