@@ -3,7 +3,7 @@
 <!-- pdf-download-button:end -->
 
 # System 11 WiFi Module Installation and Use Manual
-**Version 0.9**
+
 
 ## How It Works
 The SYS11.WiFi circuit board installs between the processor chip and your game’s main board, mimicking the RAM chip that stores game settings. The game continues to run its original software, so gameplay remains unchanged. SYS11.WiFi stores RAM values in on-board permanent memory, eliminating the need for batteries or NVRAM modifications, and it installs without soldering or permanent game changes.

@@ -4,8 +4,6 @@
 
 # System 9 and 11 WiFi App Note: New Game ROM Profile
 
-**Version 1.1**
-
 ## Overview
 Each System 9 or 11 pinball title stores game data in different memory locations and formats. To gather scores, set leaders, and support new titles, the SYS9&11.WiFi board needs a dedicated profile. This application note guides you through collecting the data required to build that profile. Thank you for helping expand the list of supported games.
 

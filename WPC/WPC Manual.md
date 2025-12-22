@@ -4,8 +4,6 @@
 
 # System WPC WiFi Module Installation and Use Manual
 
-**Version 0.3**
-
 ## How It Works
 
 The circuit board is installed between the processor chip and your game's main circuit board. In this position it can act just like the RAM chip on the board where game settings are stored. Your game continues to run the same software on the same processor, so there is no change in gameplay.

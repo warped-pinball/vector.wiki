@@ -9,8 +9,6 @@
 - Space Shuttle
 - Sorcerer
 
-**Version 0.3**
-
 ---
 
 ## How It Works

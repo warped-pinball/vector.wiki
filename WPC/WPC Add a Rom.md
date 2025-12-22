@@ -4,8 +4,6 @@
 
 # WPC Wifi App Note: New Game ROM Profile
 
-**Version 0.3**
-
 ## What Is This For?
 
 Each System WPC pinball title stores data in slightly different locations with sometimes slightly different formats. So each title requires a “profile” to allow the board to gather scores, set leaders, etc. This application note is intended for someone who has generously offered to help discover the profile and get a new title on the list of supported games. Thank you for your efforts and support!
