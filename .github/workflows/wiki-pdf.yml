@@ -1,0 +1,95 @@
+name: Build Wiki PDFs
+
+on:
+  gollum:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-wiki-pdfs:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout wiki repository
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository }}.wiki
+          path: wiki
+          fetch-depth: 1
+
+      - name: Install pandoc and wkhtmltopdf
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends pandoc wkhtmltopdf
+          pandoc --version
+          wkhtmltopdf --version
+
+      - name: Generate PDFs for all wiki pages
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          WIKI_DIR="wiki"
+          OUT_DIR="wiki-pdf"
+          mkdir -p "${OUT_DIR}"
+
+          # Find all markdown files, excluding special wiki pages (sidebar/footer/etc.)
+          # - Skip any file whose basename starts with "_" (e.g., _Sidebar.md, _Footer.md)
+          # - Skip any markdown under .git if present
+          mapfile -d '' MARKDOWN_FILES < <(
+            find "${WIKI_DIR}" \
+              -type f \
+              -name "*.md" \
+              -not -path "*/.git/*" \
+              -print0
+          )
+
+          if [ "${#MARKDOWN_FILES[@]}" -eq 0 ]; then
+            echo "No markdown files found in ${WIKI_DIR}"
+            exit 0
+          fi
+
+          for MD_PATH in "${MARKDOWN_FILES[@]}"; do
+            BASENAME="$(basename "${MD_PATH}")"
+
+            # Skip special wiki pages and any file starting with underscore
+            if [[ "${BASENAME}" == _* ]]; then
+              echo "Skipping special page: ${MD_PATH}"
+              continue
+            fi
+
+            # Output name: same as markdown but .pdf
+            STEM="${BASENAME%.md}"
+            PDF_PATH="${OUT_DIR}/${STEM}.pdf"
+
+            # Use a resource path so relative images like ./images/foo.png resolve.
+            # Use wkhtmltopdf as the PDF engine (HTML -> PDF) for decent results.
+            # GitHub wiki markdown is close to GFM; pandoc's gfm reader is a good fit.
+            pandoc \
+              --from=gfm \
+              --to=html \
+              --standalone \
+              --resource-path="${WIKI_DIR}" \
+              --metadata "title=${STEM}" \
+              --output="${PDF_PATH}" \
+              "${MD_PATH}"
+
+            # Note: pandoc with --to=html and --output=.pdf uses wkhtmltopdf under the hood
+            # when wkhtmltopdf is installed. If pandoc ever stops doing this in your environment,
+            # swap to: pandoc --pdf-engine=wkhtmltopdf ... --output="${PDF_PATH}"
+            echo "Generated: ${PDF_PATH}"
+          done
+
+          echo "Generated PDFs:"
+          ls -la "${OUT_DIR}"
+
+      - name: Upload PDFs as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: wiki-pdfs
+          path: wiki-pdf/*.pdf
+          if-no-files-found: error
