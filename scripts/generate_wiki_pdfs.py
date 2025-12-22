@@ -19,6 +19,7 @@ BUTTON_STYLE = (
     "display:inline-block;padding:0.45rem 1.1rem;background:#1f4ed8;color:#fff;"
     "text-decoration:none;border-radius:999px;font-weight:600;"
 )
+RAW_BASE_TEMPLATE = "https://raw.githubusercontent.com/wiki/{owner}/{repo}"
 
 
 def parse_args() -> argparse.Namespace:
@@ -143,18 +144,80 @@ def pdf_path_for_markdown(markdown_path: Path, root: Path, output_dir: Path) -> 
     return (output_dir / relative).with_suffix(".pdf")
 
 
-def markdown_relative_href(markdown_path: Path, target: Path) -> str:
+def encode_relative_path_component(segment: str) -> str:
+    return segment if segment == ".." else quote(segment)
+
+
+def encode_path(relative_path: Path) -> str:
+    return "/".join(quote(part) for part in relative_path.parts)
+
+
+def markdown_relative_href(
+    markdown_path: Path,
+    target: Path,
+    root: Path,
+    raw_base: str | None,
+) -> str:
+    if raw_base:
+        try:
+            relative_target = target.relative_to(root)
+        except ValueError:
+            pass
+        else:
+            return f"{raw_base}/{encode_path(relative_target)}"
+
     rel = Path(os.path.relpath(target, markdown_path.parent))
     parts: List[str] = []
     for segment in rel.parts:
         if segment == ".":
             continue
-        if segment == "..":
-            parts.append(segment)
-        else:
-            parts.append(quote(segment))
+        parts.append(encode_relative_path_component(segment))
     href = "/".join(parts)
     return href or "."
+
+
+def detect_repo_slug(root: Path) -> tuple[str, str] | None:
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(root), "config", "--get", "remote.origin.url"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+    except (FileNotFoundError, subprocess.CalledProcessError):
+        return None
+
+    remote = result.stdout.strip()
+    if not remote:
+        return None
+
+    if remote.startswith("git@") and ":" in remote:
+        _, remainder = remote.split(":", 1)
+    else:
+        remainder = remote.split("github.com/", 1)[-1]
+
+    remainder = remainder.rstrip("/")
+    if remainder.endswith(".git"):
+        remainder = remainder[:-4]
+    if remainder.endswith(".wiki"):
+        remainder = remainder[:-5]
+
+    if remainder.count("/") != 1:
+        return None
+
+    owner, repo = remainder.split("/", 1)
+    owner = owner.strip()
+    repo = repo.strip()
+    if not owner or not repo:
+        return None
+    return owner, repo
+
+
+def raw_base_from_slug(slug: tuple[str, str] | None) -> str | None:
+    if not slug:
+        return None
+    owner, repo = slug
+    return RAW_BASE_TEMPLATE.format(owner=owner, repo=repo)
 
 
 def convert_markdown_to_pdf(markdown_path: Path, pdf_path: Path, resource_path: Path) -> None:
@@ -188,6 +251,9 @@ def main() -> int:
     ensure_tool("pandoc")
     ensure_tool("wkhtmltopdf")
 
+    slug = detect_repo_slug(root)
+    raw_base = raw_base_from_slug(slug)
+
     targets = collect_markdown_targets(args.paths, root)
     if not targets:
         print("No markdown files to convert.")
@@ -199,7 +265,8 @@ def main() -> int:
         pdf_path = pdf_path_for_markdown(markdown_file, root, output_dir)
         pdf_path.parent.mkdir(parents=True, exist_ok=True)
         convert_markdown_to_pdf(markdown_file, pdf_path, resource_path)
-        ensure_pdf_button(markdown_file, markdown_relative_href(markdown_file, pdf_path))
+        href = markdown_relative_href(markdown_file, pdf_path, root, raw_base)
+        ensure_pdf_button(markdown_file, href)
         print(f"Generated: {pretty_relative(pdf_path, root)}")
 
     print(f"Generated {len(targets)} PDF(s) in {pretty_relative(output_dir, root)}")
