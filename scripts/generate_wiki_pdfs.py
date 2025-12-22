@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import filecmp
 import os
 import re
 import shutil
@@ -22,6 +23,7 @@ BUTTON_STYLE = (
 )
 RAW_BASE_TEMPLATE = "https://raw.githubusercontent.com/wiki/{owner}/{repo}"
 DEFAULT_PDF_CSS = Path(__file__).with_name("pdf.css").resolve()
+SCRIPT_PATH = Path(__file__).resolve()
 EXCLUDED_PATH_PARTS: Set[str] = {".git", ".venv", "__pycache__", "wiki-pdf"}
 
 BUTTON_BLOCK_PATTERN = re.compile(
@@ -267,14 +269,32 @@ def raw_base_from_slug(slug: tuple[str, str] | None) -> str | None:
     return RAW_BASE_TEMPLATE.format(owner=owner, repo=repo)
 
 
+def pdf_is_current(pdf_path: Path, dependencies: Sequence[Path]) -> bool:
+    if not pdf_path.exists():
+        return False
+    try:
+        pdf_mtime = pdf_path.stat().st_mtime
+    except FileNotFoundError:
+        return False
+    for dependency in dependencies:
+        try:
+            dep_mtime = dependency.stat().st_mtime
+        except FileNotFoundError:
+            continue
+        if pdf_mtime < dep_mtime:
+            return False
+    return True
+
+
 def convert_markdown_to_pdf(
     markdown_path: Path,
     pdf_path: Path,
     resource_path: Path,
     css_path: Path | None,
-) -> None:
+) -> bool:
     title = markdown_path.stem
     prepared_path, temp_path = prepare_markdown_for_pdf(markdown_path)
+    temp_pdf_path = Path(tempfile.NamedTemporaryFile(suffix=".pdf", delete=False).name)
     cmd = [
         "pandoc",
         "--from=gfm",
@@ -285,7 +305,7 @@ def convert_markdown_to_pdf(
         "--metadata",
         f"title={title}",
         "--output",
-        str(pdf_path),
+        str(temp_pdf_path),
         "--pdf-engine",
         PDF_ENGINE,
     ]
@@ -296,9 +316,18 @@ def convert_markdown_to_pdf(
     cmd.append(str(prepared_path))
     try:
         subprocess.run(cmd, check=True)
+        changed = True
+        if pdf_path.exists() and filecmp.cmp(temp_pdf_path, pdf_path, shallow=False):
+            changed = False
+        else:
+            pdf_path.parent.mkdir(parents=True, exist_ok=True)
+            temp_pdf_path.replace(pdf_path)
+        return changed
     finally:
         if temp_path is not None:
             temp_path.unlink(missing_ok=True)
+        if temp_pdf_path.exists():
+            temp_pdf_path.unlink(missing_ok=True)
 
 
 def main() -> int:
@@ -333,15 +362,30 @@ def main() -> int:
 
     output_dir.mkdir(parents=True, exist_ok=True)
 
+    updated_count = 0
     for markdown_file in targets:
         pdf_path = pdf_path_for_markdown(markdown_file, root, output_dir)
-        pdf_path.parent.mkdir(parents=True, exist_ok=True)
-        convert_markdown_to_pdf(markdown_file, pdf_path, resource_path, css_path)
+        dependencies: List[Path] = [markdown_file, SCRIPT_PATH]
+        if css_path:
+            dependencies.append(css_path)
+        if pdf_is_current(pdf_path, dependencies):
+            updated = False
+        else:
+            updated = convert_markdown_to_pdf(
+                markdown_file, pdf_path, resource_path, css_path
+            )
+        if updated:
+            updated_count += 1
         href = markdown_relative_href(markdown_file, pdf_path, root, raw_base)
         ensure_pdf_button(markdown_file, href)
-        print(f"Generated: {pretty_relative(pdf_path, root)}")
+        verb = "Updated" if updated else "Up-to-date"
+        print(f"{verb}: {pretty_relative(pdf_path, root)}")
 
-    print(f"Generated {len(targets)} PDF(s) in {pretty_relative(output_dir, root)}")
+    stale_count = len(targets) - updated_count
+    print(
+        f"{updated_count} PDF(s) updated, {stale_count} already current in "
+        f"{pretty_relative(output_dir, root)}"
+    )
     return 0
 
 

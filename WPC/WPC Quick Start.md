@@ -4,6 +4,7 @@
 
 # System WPC WiFi Module Quick Start Guide
 
+
 ## Overview
 This quick start guide helps you install the Warped Pinball WiFi module. If this is your first time installing Vector, we reccomend watching our [playlist of installation videos on youtube](https://youtube.com/playlist?list=PLviUqcd3jBxrLbbLz9X2bv3VnlM3TLe6F&si=zwGBoLwztZszCIlE)
 
