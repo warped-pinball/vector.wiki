@@ -1,3 +1,7 @@
+<!-- pdf-download-button:start -->
+<a class="pdf-download-button" href="../wiki-pdf/System%209/System%209%20Manual.pdf" style="display:inline-block;padding:0.45rem 1.1rem;background:#1f4ed8;color:#fff;text-decoration:none;border-radius:999px;font-weight:600;">Download this page as a PDF</a>
+<!-- pdf-download-button:end -->
+
 # System 9 WiFi Module Installation and Use Manual
 
 ## Supported Games

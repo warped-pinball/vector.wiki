@@ -1,3 +1,7 @@
+<!-- pdf-download-button:start -->
+<a class="pdf-download-button" href="../wiki-pdf/System%2011/System%2011%20Quick%20Start.pdf" style="display:inline-block;padding:0.45rem 1.1rem;background:#1f4ed8;color:#fff;text-decoration:none;border-radius:999px;font-weight:600;">Download this page as a PDF</a>
+<!-- pdf-download-button:end -->
+
 # Quick Start Installation Guide
 
 **System 11 WiFi Quick Start, Version 1.1**  

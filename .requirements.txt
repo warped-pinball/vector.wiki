@@ -1,0 +1,2 @@
+pre-commt
+pandoc # need to install binaries as well: sudo apt install pandoc wkhtmltopdf

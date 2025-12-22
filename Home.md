@@ -1,3 +1,7 @@
+<!-- pdf-download-button:start -->
+<a class="pdf-download-button" href="wiki-pdf/Home.pdf" style="display:inline-block;padding:0.45rem 1.1rem;background:#1f4ed8;color:#fff;text-decoration:none;border-radius:999px;font-weight:600;">Download this page as a PDF</a>
+<!-- pdf-download-button:end -->
+
 # Warped Pinball Vector Wiki
 
 Vector brings WiFi connectivity, diagnostics, and modern tooling to classic pinball systems. This wiki collects the official quick starts, full manuals, and ROM management notes for every supported platform so you can get from unboxing to online scoring in minutes.

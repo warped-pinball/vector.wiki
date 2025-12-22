@@ -1,3 +1,7 @@
+<!-- pdf-download-button:start -->
+<a class="pdf-download-button" href="../wiki-pdf/WPC/WPC%20Add%20a%20Rom.pdf" style="display:inline-block;padding:0.45rem 1.1rem;background:#1f4ed8;color:#fff;text-decoration:none;border-radius:999px;font-weight:600;">Download this page as a PDF</a>
+<!-- pdf-download-button:end -->
+
 # WPC Wifi App Note: New Game ROM Profile
 
 **Version 0.3**

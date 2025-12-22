@@ -1,0 +1,18 @@
+repos:
+  - repo: local
+    hooks:
+      - id: generate-sidebar
+        name: Generate wiki sidebar
+        entry: python scripts/generate_sidebar.py
+        language: system
+        pass_filenames: false
+        files: '(?i)\.md$'
+        stages: [pre-commit]
+      - id: build-wiki-pdfs
+        name: Build wiki PDFs for touched pages
+        entry: python scripts/generate_wiki_pdfs.py
+        language: system
+        files: '(?i)\.md$'
+        exclude: '_Sidebar\.md|_Footer\.md'
+        pass_filenames: true
+        stages: [pre-commit]
