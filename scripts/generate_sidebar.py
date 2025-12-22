@@ -10,7 +10,6 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 from typing import Iterable, List
-from urllib.parse import quote
 
 
 IGNORED_FILES = {"_Sidebar.md", "_Footer.md"}
@@ -58,11 +57,13 @@ def child_dirs(folder: Path) -> Iterable[Path]:
 
 
 def format_link(root: Path, target: Path) -> str:
-    """Return a wiki link line for the target file."""
-    relative = target.relative_to(root)
-    sanitized = quote(relative.as_posix().removesuffix(".md"), safe="/")
-    title = humanize_name(target.stem)
-    return f"* [{title}]({sanitized})"
+    """Return a GitHub wiki link line for the target file."""
+    # GitHub wiki URLs ignore the directory structure and use the page title as
+    # the slug, so `[[Page Name|Label]]` keeps links working regardless of
+    # folders or spaces in filenames.
+    page_name = target.stem
+    title = humanize_name(page_name)
+    return f"* [[{page_name}|{title}]]"
 
 
 def build_sidebar(root: Path) -> str:
