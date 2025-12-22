@@ -22,6 +22,7 @@ BUTTON_STYLE = (
 )
 RAW_BASE_TEMPLATE = "https://raw.githubusercontent.com/wiki/{owner}/{repo}"
 DEFAULT_PDF_CSS = Path(__file__).with_name("pdf.css").resolve()
+EXCLUDED_PATH_PARTS: Set[str] = {".git", ".venv", "__pycache__", "wiki-pdf"}
 
 BUTTON_BLOCK_PATTERN = re.compile(
     rf"{re.escape(BUTTON_BLOCK_START)}.*?{re.escape(BUTTON_BLOCK_END)}\s*",
@@ -29,12 +30,15 @@ BUTTON_BLOCK_PATTERN = re.compile(
 )
 
 PDF_ENGINE = "wkhtmltopdf"
-PDF_ENGINE_OPTS = [
-    "--margin-top=6mm",
-    "--margin-bottom=8mm",
-    "--margin-left=6mm",
-    "--margin-right=6mm",
-    "--print-media-type",
+PDF_ENGINE_OPTS: List[str] = [
+    "--margin-top",
+    "6mm",
+    "--margin-bottom",
+    "8mm",
+    "--margin-left",
+    "6mm",
+    "--margin-right",
+    "6mm",
     "--enable-local-file-access",
 ]
 
@@ -110,7 +114,9 @@ def should_include(path: Path, root: Path) -> bool:
         relative = path.relative_to(root)
     except ValueError:
         return False
-    return ".git" not in relative.parts
+    if any(part in EXCLUDED_PATH_PARTS for part in relative.parts):
+        return False
+    return True
 
 
 def collect_markdown_targets(requested: Sequence[str], root: Path) -> List[Path]:
