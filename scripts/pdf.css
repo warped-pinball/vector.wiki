@@ -1,0 +1,138 @@
+:root {
+    color-scheme: light;
+    --text-color: #24292f;
+    --muted-text: #57606a;
+    --border-color: #d0d7de;
+    --background-color: #ffffff;
+    --code-background: #f6f8fa;
+    --accent-color: #0969da;
+}
+
+@page {
+    margin: 6mm;
+    size: A4;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    color: var(--text-color);
+    background: var(--background-color);
+    line-height: 1.6;
+    font-size: 12pt;
+    margin: 0 auto;
+    padding: 0 6mm 10mm;
+    max-width: 960px;
+    box-sizing: border-box;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 600;
+    line-height: 1.25;
+    margin-top: 1.6em;
+    margin-bottom: 0.8em;
+    color: var(--text-color);
+    page-break-after: avoid;
+}
+
+h1,
+h2 {
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.25em;
+}
+
+p {
+    margin: 1em 0;
+}
+
+ul,
+ol {
+    margin: 0.8em 0;
+    padding-left: 1.6em;
+}
+
+li {
+    margin: 0.25em 0;
+}
+
+code {
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    background: var(--code-background);
+    border-radius: 6px;
+    padding: 0.15em 0.35em;
+    border: 1px solid rgba(27, 31, 36, 0.15);
+}
+
+pre {
+    background: var(--code-background);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 12px;
+    overflow-x: auto;
+    font-size: 0.95em;
+    page-break-inside: avoid;
+}
+
+pre code {
+    border: none;
+    padding: 0;
+    background: transparent;
+}
+
+blockquote {
+    border-left: 4px solid var(--border-color);
+    color: var(--muted-text);
+    background: #f9fafb;
+    padding: 0.5em 1em;
+    margin: 1.2em 0;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 1.5em 0;
+    font-size: 0.95em;
+    page-break-inside: avoid;
+}
+
+table th,
+table td {
+    border: 1px solid var(--border-color);
+    padding: 8px 10px;
+    text-align: left;
+}
+
+table th {
+    background: #f3f4f6;
+}
+
+a {
+    color: var(--accent-color);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 1.2em auto;
+    page-break-inside: avoid;
+}
+
+hr {
+    border: 0;
+    border-bottom: 1px solid var(--border-color);
+    margin: 2.5em 0;
+}
+
+.pdf-download-button {
+    display: none !important;
+}

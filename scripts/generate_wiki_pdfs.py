@@ -8,6 +8,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from typing import Iterable, List, Sequence, Set
 from urllib.parse import quote
@@ -20,6 +21,22 @@ BUTTON_STYLE = (
     "text-decoration:none;border-radius:999px;font-weight:600;"
 )
 RAW_BASE_TEMPLATE = "https://raw.githubusercontent.com/wiki/{owner}/{repo}"
+DEFAULT_PDF_CSS = Path(__file__).with_name("pdf.css").resolve()
+
+BUTTON_BLOCK_PATTERN = re.compile(
+    rf"{re.escape(BUTTON_BLOCK_START)}.*?{re.escape(BUTTON_BLOCK_END)}\s*",
+    flags=re.DOTALL,
+)
+
+PDF_ENGINE = "wkhtmltopdf"
+PDF_ENGINE_OPTS = [
+    "--margin-top=6mm",
+    "--margin-bottom=8mm",
+    "--margin-left=6mm",
+    "--margin-right=6mm",
+    "--print-media-type",
+    "--enable-local-file-access",
+]
 
 
 def parse_args() -> argparse.Namespace:
@@ -45,6 +62,11 @@ def parse_args() -> argparse.Namespace:
         "--resource-path",
         default=None,
         help="Optional path for resolving images/resources (defaults to the wiki root)",
+    )
+    parser.add_argument(
+        "--css",
+        default=None,
+        help="Optional CSS file to style the intermediate HTML before PDF conversion",
     )
     return parser.parse_args()
 
@@ -121,17 +143,36 @@ def render_pdf_button_block(href: str) -> str:
     return f"{BUTTON_BLOCK_START}\n{button_html}\n{BUTTON_BLOCK_END}\n\n"
 
 
+def strip_pdf_button_block(text: str) -> str:
+    return BUTTON_BLOCK_PATTERN.sub("", text, count=0)
+
+
+def prepare_markdown_for_pdf(markdown_path: Path) -> tuple[Path, Path | None]:
+    text = markdown_path.read_text(encoding="utf-8")
+    sanitized = strip_pdf_button_block(text)
+    if sanitized == text:
+        return markdown_path, None
+
+    temp_file = tempfile.NamedTemporaryFile(
+        "w+", suffix=".md", delete=False, encoding="utf-8"
+    )
+    try:
+        temp_file.write(sanitized)
+        temp_file.flush()
+    finally:
+        temp_file.close()
+
+    temp_path = Path(temp_file.name)
+    return temp_path, temp_path
+
+
 def ensure_pdf_button(markdown_path: Path, href: str) -> None:
     text = markdown_path.read_text(encoding="utf-8")
     bom = "\ufeff" if text.startswith("\ufeff") else ""
     body = text[1:] if bom else text
     new_block = render_pdf_button_block(href)
-    pattern = re.compile(
-        rf"{re.escape(BUTTON_BLOCK_START)}.*?{re.escape(BUTTON_BLOCK_END)}\s*",
-        flags=re.DOTALL,
-    )
-    if pattern.search(body):
-        updated_body = pattern.sub(new_block, body, count=1)
+    if BUTTON_BLOCK_PATTERN.search(body):
+        updated_body = BUTTON_BLOCK_PATTERN.sub(new_block, body, count=1)
     else:
         updated_body = new_block + body.lstrip("\n")
     new_text = bom + updated_body
@@ -220,8 +261,14 @@ def raw_base_from_slug(slug: tuple[str, str] | None) -> str | None:
     return RAW_BASE_TEMPLATE.format(owner=owner, repo=repo)
 
 
-def convert_markdown_to_pdf(markdown_path: Path, pdf_path: Path, resource_path: Path) -> None:
+def convert_markdown_to_pdf(
+    markdown_path: Path,
+    pdf_path: Path,
+    resource_path: Path,
+    css_path: Path | None,
+) -> None:
     title = markdown_path.stem
+    prepared_path, temp_path = prepare_markdown_for_pdf(markdown_path)
     cmd = [
         "pandoc",
         "--from=gfm",
@@ -233,9 +280,19 @@ def convert_markdown_to_pdf(markdown_path: Path, pdf_path: Path, resource_path: 
         f"title={title}",
         "--output",
         str(pdf_path),
-        str(markdown_path),
+        "--pdf-engine",
+        PDF_ENGINE,
     ]
-    subprocess.run(cmd, check=True)
+    for opt in PDF_ENGINE_OPTS:
+        cmd.extend(["--pdf-engine-opt", opt])
+    if css_path:
+        cmd.extend(["--css", str(css_path)])
+    cmd.append(str(prepared_path))
+    try:
+        subprocess.run(cmd, check=True)
+    finally:
+        if temp_path is not None:
+            temp_path.unlink(missing_ok=True)
 
 
 def main() -> int:
@@ -247,6 +304,15 @@ def main() -> int:
     resource_path = (
         Path(args.resource_path).resolve() if args.resource_path else root
     )
+
+    css_path: Path | None = None
+    if args.css:
+        candidate_css = resolve_base_path(args.css, root)
+        if not candidate_css.is_file():
+            sys.exit(f"CSS file '{candidate_css}' does not exist.")
+        css_path = candidate_css
+    elif DEFAULT_PDF_CSS.is_file():
+        css_path = DEFAULT_PDF_CSS
 
     ensure_tool("pandoc")
     ensure_tool("wkhtmltopdf")
@@ -264,7 +330,7 @@ def main() -> int:
     for markdown_file in targets:
         pdf_path = pdf_path_for_markdown(markdown_file, root, output_dir)
         pdf_path.parent.mkdir(parents=True, exist_ok=True)
-        convert_markdown_to_pdf(markdown_file, pdf_path, resource_path)
+        convert_markdown_to_pdf(markdown_file, pdf_path, resource_path, css_path)
         href = markdown_relative_href(markdown_file, pdf_path, root, raw_base)
         ensure_pdf_button(markdown_file, href)
         print(f"Generated: {pretty_relative(pdf_path, root)}")
